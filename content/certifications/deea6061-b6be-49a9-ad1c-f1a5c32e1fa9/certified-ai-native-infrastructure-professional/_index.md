@@ -66,8 +66,8 @@ prerequisite_knowledge:
 related_resources:
   - title: "Hands-on Challenges"
     children:
-      - title: "Heal the Mesh"
-        link: "https://platform.tata-consulting.co.uk/academy/challenges/25d5053d-9be3-4af2-98dc-fcc3cf1cc4e1/heal-the-mesh/"
+      - title: "Heal Meshery"
+        link: "https://platform.tata-consulting.co.uk/academy/challenges/25d5053d-9be3-4af2-98dc-fcc3cf1cc4e1/heal-meshery/"
       - title: "Build a Meshery MCP Tool"
         link: "https://platform.tata-consulting.co.uk/academy/challenges/25d5053d-9be3-4af2-98dc-fcc3cf1cc4e1/build-a-meshery-mcp-tool/"
       - title: "CAINP Capstone"
@@ -77,7 +77,7 @@ related_resources:
       - title: "Meshery"
         link: "https://docs.meshery.io/"
       - title: "Meshery Performance Management"
-        link: "https://docs.meshery.io/concepts/logical/performance-profiles"
+        link: "https://docs.meshery.io/functionality/performance-management/"
       - title: "Model Context Protocol"
         link: "https://modelcontextprotocol.io/"
 
@@ -121,7 +121,7 @@ The credential has two required parts:
 Earn the
 [CAINA](https://platform.tata-consulting.co.uk/academy/certifications/25d5053d-9be3-4af2-98dc-fcc3cf1cc4e1/certified-ai-native-infrastructure-associate/)
 credential first, then work through Learning Paths 4-6 and the
-[Heal the Mesh](https://platform.tata-consulting.co.uk/academy/challenges/25d5053d-9be3-4af2-98dc-fcc3cf1cc4e1/heal-the-mesh/)
+[Heal Meshery](https://platform.tata-consulting.co.uk/academy/challenges/25d5053d-9be3-4af2-98dc-fcc3cf1cc4e1/heal-meshery/)
 and
 [Build a Meshery MCP Tool](https://platform.tata-consulting.co.uk/academy/challenges/25d5053d-9be3-4af2-98dc-fcc3cf1cc4e1/build-a-meshery-mcp-tool/)
 challenges.
