@@ -92,6 +92,6 @@ Kanvas bridges the gap between what you intend and what is running. The Designer
 
 ## Further Reading
 
-- [Kanvas documentation](https://docs.meshery.io/kanvas)
+- [Kanvas documentation](https://docs.layer5.io/kanvas/)
 - [Meshery Catalog](https://meshery.io/catalog)
 - [Meshery designs documentation](https://docs.meshery.io/concepts/logical/designs)
