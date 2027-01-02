@@ -13,6 +13,17 @@ params:
     domain: platform.tata-consulting.co.uk
 
 module:
+  # Mount content into assets so the academy-theme WebP render hook
+  # (layer5io/academy-theme#250) can resolve Markdown images through
+  # Hugo's asset pipeline as contentimg/<path>. Keep the default
+  # assets mount explicitly alongside it: defining an assets mount
+  # replaces Hugo's default, and this site's own SCSS override lives
+  # in assets/scss/, so dropping it would silently lose that override.
+  mounts:
+    - source: assets
+      target: assets
+    - source: content
+      target: assets/contentimg
   hugoVersion:
     extended: true
     min: 0.156.0

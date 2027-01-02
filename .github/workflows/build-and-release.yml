@@ -73,6 +73,17 @@ jobs:
       - name: Install Node dependencies
         run: npm ci --ignore-scripts
 
+      # Cache Hugo's processed-image output (resources/_gen) so WebP
+      # derivatives are not re-encoded on every run once the
+      # academy-theme WebP hook (layer5io/academy-theme#250) lands.
+      - name: Cache Hugo resources
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: resources/_gen
+          key: hugo-resources-release-${{ hashFiles('hugo.yaml', 'go.mod', 'go.sum', 'package-lock.json', 'content/**/*.png', 'content/**/*.jpg', 'content/**/*.jpeg') }}
+          restore-keys: |
+            hugo-resources-release-
+
       - name: Run production build test
         run: |
           hugo version
