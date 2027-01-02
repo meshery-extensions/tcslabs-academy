@@ -17203,10 +17203,45 @@ readers do not read off random characters that represent icons */
 .fa-steam-symbol {
   --fa: "\f3f6"; }
 
-/*
-Projects can override this file. For details, see:
-https://www.docsy.dev/docs/adding-content/lookandfeel/#project-style-files
-*/
+.td-content a:not(.btn):not(.taxonomy-term):not(.lab-action-btn) {
+  color: #00705f; }
+  .td-content a:not(.btn):not(.taxonomy-term):not(.lab-action-btn):hover, .td-content a:not(.btn):not(.taxonomy-term):not(.lab-action-btn):focus {
+    color: #005f52; }
+
+.td-content .td-box a:not(.btn):not(.taxonomy-term):not(.lab-action-btn) {
+  color: inherit;
+  text-decoration: underline; }
+  .td-content .td-box a:not(.btn):not(.taxonomy-term):not(.lab-action-btn):hover, .td-content .td-box a:not(.btn):not(.taxonomy-term):not(.lab-action-btn):focus {
+    color: inherit; }
+
+body .btn-outline-primary, body div.drawio button, div.drawio body button {
+  --bs-btn-color: #00705f;
+  --bs-btn-border-color: #00705f;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #00705f;
+  --bs-btn-hover-border-color: #00705f;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #005f52;
+  --bs-btn-active-border-color: #005f52;
+  --bs-btn-disabled-color: #00705f;
+  --bs-btn-disabled-border-color: #00705f; }
+
+.td-content .lab-action-btn {
+  color: #00705f;
+  border-color: #00705f; }
+  .td-content .lab-action-btn:hover, .td-content .lab-action-btn:focus {
+    color: #fff;
+    background-color: #00705f; }
+
+body .taxonomy .taxonomy-term:hover {
+  background-color: #00705f;
+  color: #fff; }
+  body .taxonomy .taxonomy-term:hover .taxonomy-count {
+    color: #00705f; }
+
+body details > h6, body details > .h6 {
+  color: #000d12; }
+
 .td-border-top {
   border: none;
   border-top: 1px solid #eee; }
