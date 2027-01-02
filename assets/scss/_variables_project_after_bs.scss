@@ -1,0 +1,110 @@
+// TCS Labs Academy project style overrides.
+//
+// Docsy imports this file after Bootstrap and before the academy-theme
+// styles, and explicitly reserves it for project overrides:
+// https://www.docsy.dev/docs/adding-content/lookandfeel/#project-style-files
+//
+// Why this file exists (meshery-extensions/tcslabs-academy#76):
+// The academy theme's brand primary (#00b39f) is also used as a text and
+// link color on the near-white body background (#fdfdfd). That pairing is
+// only 2.60:1, well below the WCAG AA minimum of 4.5:1 for normal text.
+// The rules below keep the brand teal for non-text decoration (borders,
+// accents, scrollbar) and for filled surfaces where Bootstrap/Docsy's
+// color-contrast() already picks passing black text (7.95:1 on the
+// primary), but use a darkened shade of the same hue wherever the teal
+// itself is the text color, or white text sits on it:
+//
+//   #00705f on #fdfdfd (body background)  5.93:1
+//   #00705f on #e8eff3 (light card bg)    5.19:1
+//   #ffffff on #00705f (hover states)     6.03:1
+//
+// Selectors are intentionally more specific than the theme's, because
+// the theme styles are imported after this file.
+//
+// The theme ships a single light color scheme (no dark-mode toggle and a
+// fixed $body-bg), so these values cover the supported theme.
+
+// Darkened shade of the theme primary (#00b39f) that meets WCAG AA for
+// normal text on the body and light-card backgrounds, and with white
+// text on top of it.
+$academy-primary-text: #00705f;
+$academy-primary-text-hover: #005f52;
+
+// Links in page content. The theme colors every link $primary
+// (2.60:1 on the body background) and lightens it further on hover
+// (rgba($primary, 0.7), ~1.99:1); both fail WCAG AA. Taxonomy terms
+// and lab action buttons are excluded: they have their own accessible
+// colors below, and this rule would otherwise override them.
+.td-content a:not(.btn):not(.taxonomy-term):not(.lab-action-btn) {
+  color: $academy-primary-text;
+
+  &:hover,
+  &:focus {
+    color: $academy-primary-text-hover;
+  }
+}
+
+// Links inside colored section boxes inherit the box text color, which
+// Docsy picks with color-contrast() (black on the primary/info/warning
+// backgrounds, white on secondary/success/danger). Without this, the
+// link rule above would render teal text on the teal primary box.
+.td-content .td-box a:not(.btn):not(.taxonomy-term):not(.lab-action-btn) {
+  color: inherit;
+  text-decoration: underline;
+
+  &:hover,
+  &:focus {
+    color: inherit;
+  }
+}
+
+// Outline primary buttons render $primary text on a transparent
+// background (2.60:1 on the body background). Filled .btn-primary
+// buttons already pass: Bootstrap's color-contrast() puts black text
+// on the teal (7.95:1), so they are left unchanged.
+body .btn-outline-primary {
+  --bs-btn-color: #{$academy-primary-text};
+  --bs-btn-border-color: #{$academy-primary-text};
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #{$academy-primary-text};
+  --bs-btn-hover-border-color: #{$academy-primary-text};
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #{$academy-primary-text-hover};
+  --bs-btn-active-border-color: #{$academy-primary-text-hover};
+  --bs-btn-disabled-color: #{$academy-primary-text};
+  --bs-btn-disabled-border-color: #{$academy-primary-text};
+}
+
+// Lab action button: $primary text on the light card background
+// (#e8eff3) is ~2.3:1, and its hover state is white on $primary
+// (2.64:1). Both states use the darkened shade instead.
+.td-content .lab-action-btn {
+  color: $academy-primary-text;
+  border-color: $academy-primary-text;
+
+  &:hover,
+  &:focus {
+    color: #fff;
+    background-color: $academy-primary-text;
+  }
+}
+
+// Taxonomy terms: the normal state ($secondary text on #d3d3d3,
+// 6.21:1) already passes and is excluded from the link rule above.
+// The hover state is white text on $primary (2.64:1), with the count
+// rendered in $primary on white (2.64:1); darken both.
+body .taxonomy .taxonomy-term:hover {
+  background-color: $academy-primary-text;
+  color: #fff;
+
+  .taxonomy-count {
+    color: $academy-primary-text;
+  }
+}
+
+// Collapsible details headings: the theme renders them in $blonde
+// (#fff3c5) on a lightened $casper background, roughly 1.6:1. Use the
+// theme's dark color instead (over 11:1 on that background).
+body details > h6 {
+  color: #000d12;
+}
