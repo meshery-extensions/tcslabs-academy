@@ -86,6 +86,18 @@ jobs:
         if: github.event.action != 'closed'
         run: npm ci --ignore-scripts
 
+      # Cache Hugo's processed-image output (resources/_gen) so WebP
+      # derivatives are not re-encoded on every run once the
+      # academy-theme WebP hook (layer5io/academy-theme#250) lands.
+      - name: Cache Hugo resources
+        if: github.event.action != 'closed'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: resources/_gen
+          key: hugo-resources-preview-${{ hashFiles('hugo.yaml', 'go.mod', 'go.sum', 'package-lock.json', 'content/**/*.png', 'content/**/*.jpg', 'content/**/*.jpeg') }}
+          restore-keys: |
+            hugo-resources-preview-
+
       - name: Build PR preview
         if: github.event.action != 'closed'
         env:
